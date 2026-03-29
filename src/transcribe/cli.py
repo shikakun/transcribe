@@ -54,6 +54,7 @@ def main(input_file: Path, output_path: Path | None, strict: bool) -> None:
         path_or_hf_repo=MODEL,
         initial_prompt="以下は日本語の音声書き起こしです。",
         language="ja",
+        verbose=True,
     )
 
     text = result.get("text", "").strip()
