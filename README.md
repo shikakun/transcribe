@@ -29,25 +29,40 @@ cd transcribe
 uv tool install .
 ```
 
-初回インストール時に Python 3.12 が自動でダウンロードされます。
+初回インストール時に Python 3.12 がダウンロードされます。
 
 ## 使い方
 
 ```bash
-transcribe <音声ファイル>
+transcribe <音声ファイル> [オプション]
 ```
 
-同じディレクトリに `.txt` ファイルが出力されます。
+処理が完了すると、書き起こしたテキストがファイルに保存されます。  
+なお、初回実行時には whisper-large-v3-turbo モデル（約1.5GB）がダウンロードされます。
+
+### 出力先
+
+デフォルトでは入力ファイルと同じディレクトリに、同名の `.txt` ファイルを出力します。
 
 ```bash
 # example.mp3 → example.txt（同じディレクトリ）
 transcribe example.mp3
 
-# 出力先を指定する
+# --dist で出力先を指定する
 transcribe example.mp3 --dist ~/Documents/example.txt
 ```
 
-初回実行時に whisper-large-v3-turbo モデル（約1.5GB）が自動でダウンロードされます。
+### フィラー除去
+
+デフォルトでは「あの、」「えっと、」「えー、」などの口語フィラーを自動で除去します。
+
+```bash
+# デフォルト：フィラーを除去して出力
+transcribe example.mp3
+
+# --strict：フィラーを除去せず原文に忠実に出力
+transcribe example.mp3 --strict
+```
 
 ## アップデート
 
