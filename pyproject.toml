@@ -1,0 +1,19 @@
+[project]
+name = "transcribe"
+version = "0.1.0"
+description = "Audio transcription CLI using mlx-whisper"
+authors = [
+    { name = "shikakun", email = "shikakun@shikakun.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx-whisper",
+    "click",
+]
+
+[project.scripts]
+transcribe = "transcribe.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.2,<0.12.0"]
+build-backend = "uv_build"
